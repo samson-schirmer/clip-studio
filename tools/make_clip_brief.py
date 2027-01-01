@@ -118,7 +118,7 @@ def make(slug, a):
         'layout': a.layout, 'video': video, 'video2': video2, 'voice': f'voice/{slug}.wav', 'music': None,
         'captions': b.get('captions', []), 'captionStyle': a.caption_style or style.get('captionStyle', 'pill'),
         'captionPos': caption_pos, 'hook': None, 'lowerThird': None, 'progressBar': not a.no_progress, 'outro': None,
-        'safeZone': 'social' if ratio in ('9:16', '4:5') else 'none',
+        'safeZone': 'social' if ratio in ('9:16', '4:5') else 'none', 'platform': a.platform,
     }
     if a.layout == 'split':
         clip['splitRatio'] = SPLIT

@@ -22,6 +22,7 @@ export type ClipProps = {
   progressBar?: boolean | null;
   outro?: {seconds?: number; line?: string | null; handle?: string | null; cta?: string | null} | null;
   safeZone?: 'social' | 'none' | null;
+  platform?: string | null;
 };
 
 export const CLIP_DEFAULTS: ClipProps = {

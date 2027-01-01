@@ -113,7 +113,7 @@ export const Clip: React.FC<ClipProps> = props => {
       {capStyle !== 'none' && cues.length > 0 && <AbsoluteFill style={{pointerEvents: 'none', background: 'linear-gradient(0deg, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0) 38%)'}}/>}
       {p.hook && <Hook t={t} hook={p.hook} pos={capPos} z={z}/>}
       {p.lowerThird && <LowerThird t={t} lt={p.lowerThird} bottom={ltBottom} z={z}/>}
-      {capStyle !== 'none' && cues.length > 0 && <Captions t={t} cues={cues} style={capStyle} pos={capPos} z={z}/>}
+      {capStyle !== 'none' && cues.length > 0 && <Captions t={t} cues={cues} style={capStyle} pos={capPos} z={z} platform={p.platform}/>}
       {p.progressBar && <div style={{position: 'absolute', left: z.side, width: z.w - 2 * z.side, top: barY, height: 8 * z.u, borderRadius: 4 * z.u, background: rgba(COLORS.ink, 0.2), overflow: 'hidden'}}>
         <div style={{width: `${Math.min(1, t / seconds) * 100}%`, height: '100%', borderRadius: 4 * z.u, background: COLORS.accent, boxShadow: `0 0 ${12 * z.u}px ${accent(0.5)}`}}/>
       </div>}
