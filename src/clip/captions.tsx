@@ -3,7 +3,7 @@ import React from 'react';
 import {AbsoluteFill, Easing} from 'remotion';
 import {ACCENT, COLORS, FONT_BODY, INK_RGB, MOTION, STYLE, accent, rgbOf, rgba} from '../theme';
 import {E, k, mix} from '../premium/core';
-import {measure, wrap, Zones} from './layout';
+import {captionPlace, measure, wrap, Zones} from './layout';
 import type {CaptionStyleName, ClipCue} from './types';
 
 export type CapWord = {w: string; s: number; e: number};
@@ -60,9 +60,10 @@ export function paginate(cues: ClipCue[], base: number, maxW: number, padEm: num
   return pages;
 }
 
-export function Captions({t, cues, style, pos, z}: {t: number; cues: ClipCue[]; style: CaptionStyleName; pos: 'lower' | 'center' | 'upper'; z: Zones}) {
+export function Captions({t, cues, style, pos, z, platform}: {t: number; cues: ClipCue[]; style: CaptionStyleName; pos: 'lower' | 'center' | 'upper'; z: Zones; platform?: string | null}) {
   const {u} = z;
-  const base = 58 * u, maxW = z.w - 2 * z.side;
+  const box = captionPlace(z, pos, platform);
+  const base = 58 * u, maxW = box.maxW;
   const padEm = style === 'pill' ? 0.14 : 0;
   const pages = React.useMemo(() => paginate(cues, base, maxW, padEm), [cues, base, maxW, padEm]);
   if (style === 'none') return null;
@@ -96,11 +97,11 @@ export function Captions({t, cues, style, pos, z}: {t: number; cues: ClipCue[]; 
   const body = style === 'box'
     ? <div style={{...text, padding: `${14 * u}px ${28 * u}px ${18 * u}px`, borderRadius: STYLE.radius * u * 1.2, background: rgba(COLORS.panel, 0.9), border: `${2.5 * u}px solid ${accent(0.85)}`}}>{lines}</div>
     : <div style={text}>{lines}</div>;
-  const place: React.CSSProperties = pos === 'upper' ? {top: z.top + 24 * u}
-    : pos === 'center' ? {top: z.h * 0.5, transform: 'translateY(-50%)'}
-    : {bottom: z.h - z.bottom + 64 * u};
+  const place: React.CSSProperties = box.top !== undefined ? {top: box.top}
+    : box.centerY !== undefined ? {top: box.centerY, transform: 'translateY(-50%)'}
+    : {bottom: box.bottom};
   return <AbsoluteFill style={{pointerEvents: 'none'}}>
-    <div style={{position: 'absolute', left: 0, width: z.w, display: 'flex', justifyContent: 'center', ...place}}>
+    <div style={{position: 'absolute', left: box.left, width: box.width, display: 'flex', justifyContent: 'center', ...place}}>
       <div style={{opacity: enter * exit, transform: `translateY(${(1 - enter) * 10 * u}px) scale(${0.96 + 0.04 * enter})`, transformOrigin: '50% 100%'}}>{body}</div>
     </div>
   </AbsoluteFill>;

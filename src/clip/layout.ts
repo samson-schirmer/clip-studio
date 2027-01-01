@@ -8,6 +8,20 @@ export function zones(width: number, height: number, safeZone: 'social' | 'none'
     top: height * (social ? 0.12 : 0.05), bottom: height * (social ? 0.78 : 0.94), social};
 }
 
+export type CaptionPlace = {left: number; width: number; maxW: number; top?: number; bottom?: number; centerY?: number};
+
+/** TikTok 9:16 lower captions: x 120–780, bottom at y 1244 (https://www.chipscat.com/en/blog/tiktok-safe-zone/). */
+export function captionPlace(z: Zones, pos: 'lower' | 'center' | 'upper', platform?: string | null): CaptionPlace {
+  if (platform === 'tiktok' && pos === 'lower') {
+    const left = 120 * z.u, width = 660 * z.u;
+    return {left, width, maxW: width, bottom: z.h - 1244 * z.u};
+  }
+  const maxW = z.w - 2 * z.side;
+  if (pos === 'upper') return {left: 0, width: z.w, maxW, top: z.top + 24 * z.u};
+  if (pos === 'center') return {left: 0, width: z.w, maxW, centerY: z.h * 0.5};
+  return {left: 0, width: z.w, maxW, bottom: z.h - z.bottom + 64 * z.u};
+}
+
 let ctx: CanvasRenderingContext2D | null | undefined;
 const cache = new Map<string, number>();
 /** width in px of a string in a css font; uses a canvas (fonts are loaded before the first frame), with a rough guess as fallback */
